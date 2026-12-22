@@ -19,7 +19,7 @@ details{margin:12px 0}#tok{flex:1;min-width:200px;direction:ltr}#msg{min-height:
 .info{flex:1;min-width:180px}.name{display:block;direction:ltr;text-align:right;overflow-wrap:anywhere}.info small{color:var(--mute)}
 progress{width:100%;accent-color:var(--go)}.pager{justify-content:center;margin:16px 0}
 </style></head><body><main>
-<header><h1>باربند</h1><button id="agent" class="go">کپی دستور برای ایجنت</button></header>
+<header><h1>باربند</h1><button id="agent" class="go">کپی دستور برای ایجنت</button><button id="wipe" class="del">پاک‌سازی همه</button></header>
 <input type="file" id="file" multiple><label id="drop" for="file">فایل‌ها را اینجا رها کن یا کلیک کن<small>هر فایل حداکثر ۵۰ مگابایت. فایل‌ها عمومی هستند.</small></label>
 <details id="set"><summary>توکن گیت‌هاب</summary><div class="row"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"><button id="save" class="go">ذخیره توکن</button><button id="forget">پاک کردن</button></div></details>
 <div id="msg" role="status"></div><div id="queue"></div>
@@ -93,6 +93,21 @@ curl -sO https://raw.githubusercontent.com/${REPO}/main/upload.py
 GH_TOKEN=${token()} python3 upload.py output.zip
 سپس لینک چاپ‌شده را به من بده.
 توکن را در هیچ فایل، کد، لاگ یا پاسخی ننویس و با آن جز آپلود کاری نکن.`,'دستور کپی شد. شامل توکن است، فقط به ایجنت مورد اعتماد بده.')};
+async function api(url,method,body){
+  const res=await fetch(API+url,{method,headers:head(),body:JSON.stringify(body)});
+  if(!res.ok)throw res.status;return res.json()}
+$('wipe').onclick=()=>{
+  if(!token())return needToken();
+  if(prompt('همه‌ی فایل‌ها برای همیشه پاک می‌شوند و لینک‌ها از کار می‌افتند.\nبرای تأیید بنویس: پاک کن')?.trim()!=='پاک کن')return say('لغو شد.');
+  chain=chain.then(async()=>{
+    $('wipe').disabled=true;say('در حال پاک‌سازی…');
+    try{
+      const tree=await api('/git/trees','POST',{tree:[{path:'README.md',mode:'100644',type:'blob',content:'Uploaded files\n'}]});
+      const commit=await api('/git/commits','POST',{message:'reset storage',tree:tree.sha,parents:[]});
+      await api('/git/refs/heads/'+BR,'PATCH',{sha:commit.sha,force:true});
+      all=[];page=0;types();render();say('همه‌ی فایل‌ها پاک شدند.')
+    }catch(s){say('پاک‌سازی ناموفق بود ('+s+').')}
+    $('wipe').disabled=false})};
 $('file').onchange=e=>{add([...e.target.files]);e.target.value=''};
 for(const n of ['dragenter','dragover','dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('over',n==='dragenter'||n==='dragover');if(n==='drop')add([...e.dataTransfer.files])});
 let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{page=0;render()},150)};
