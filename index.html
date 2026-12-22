@@ -2,53 +2,74 @@
 <title>باربند — ارسال فایل</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#5d6b85;--line:#d5deec;--go:#1f5eff;--soft:#e3ebff;--bad:#c4314b}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1728;--card:#18233a;--ink:#e8eefb;--mute:#9aa9c6;--line:#2b3a59;--go:#4a7dff;--soft:#1b2b50;--bad:#ff7a8f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
-main{max-width:860px;margin:auto;padding:28px 16px}header,.bar,.row,.pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-h1{margin:0;font-size:32px;font-weight:800;flex:1}
-button,a.btn,input,select{font:inherit;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;text-decoration:none;cursor:pointer}
-.go{background:var(--go);border-color:var(--go);color:#fff}button:disabled{opacity:.4;cursor:default}.del{color:var(--bad)}input{cursor:text}
-#drop{display:block;margin-top:16px;text-align:center;padding:36px 16px;border:2px dashed var(--go);border-radius:18px;background:var(--soft);cursor:pointer;font-weight:600;font-size:18px}
-#drop.over{border-style:solid;background:var(--card)}#drop small{display:block;color:var(--mute);font-weight:400;font-size:13px}
-#file{position:absolute;opacity:0;width:1px}#file:focus-visible+#drop{outline:3px solid var(--ink)}
-details{margin:12px 0}#tok{flex:1;min-width:200px;direction:ltr}#msg{min-height:1.8em;color:var(--mute)}
-.bar{margin:8px 0}#q{flex:1;min-width:180px}#stat{color:var(--mute);font-size:13px}
-.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:6px}
-.ext{width:52px;text-align:center;border-radius:7px;background:var(--soft);font-size:12px;font-weight:600;direction:ltr;overflow:hidden}
-.info{flex:1;min-width:180px}.name{display:block;direction:ltr;text-align:right;overflow-wrap:anywhere}.info small{color:var(--mute)}
-progress{width:100%;accent-color:var(--go)}.pager{justify-content:center;margin:16px 0}
+:root{color-scheme:light;--bg:#f4f4f5;--card:#fff;--ink:#11181c;--mute:#71717a;--line:#e4e4e7;--soft:#f4f4f5;--go:#006fee;--gosoft:#e6f1fe;--bad:#f31260;--badsoft:#fee7ef;--sh:0 1px 2px #0000000a,0 8px 28px #0000000d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--card:#18181b;--ink:#ecedee;--mute:#a1a1aa;--line:#2e2e33;--soft:#27272a;--go:#338ef7;--gosoft:#0a2547;--badsoft:#3b0a1c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 Vazirmatn,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:20px 16px 60px}
+header,.bar,.pager,.acts,.field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{margin-bottom:20px}.logo{width:42px;height:42px;border-radius:14px;background:var(--go);color:#fff;display:grid;place-items:center;font-size:22px}
+.brand{flex:1}h1{margin:0;font-size:22px;font-weight:800;line-height:1.3}.brand small,#drop small,.stats span,.meta b{color:var(--mute);font-weight:400;font-size:12px;display:block}
+button,a.btn,input,select,summary{font:inherit;font-weight:500;border:0;border-radius:12px;min-height:38px;padding:6px 14px;background:var(--soft);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:filter .15s,transform .1s}
+button:hover,a.btn:hover,summary:hover{filter:brightness(.95)}button:active,a.btn:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}input{cursor:text;justify-content:start}
+.go{background:var(--go);color:#fff}.flat{background:var(--gosoft);color:var(--go)}.del{background:var(--badsoft);color:var(--bad)}
+.card,.stats div,#set,.row{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+#set{position:relative;border-radius:12px;box-shadow:none}#set[open]{flex-basis:100%;order:9;padding:12px;border-radius:18px}#set[open] summary{margin-bottom:8px}summary{background:none;list-style:none}
+.field input{flex:1;min-width:200px;direction:ltr}.danger{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#drop{display:block;text-align:center;padding:32px 16px;border:2px dashed var(--line);border-radius:22px;background:var(--card);cursor:pointer;font-weight:800;font-size:18px}
+#drop:hover,#drop.over{border-color:var(--go);background:var(--gosoft)}#drop i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:var(--gosoft);color:var(--go);font:normal 26px sans-serif}
+#file{position:absolute;opacity:0;width:1px}#file:focus-visible+#drop{outline:2px solid var(--go)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stats div{padding:12px 16px}.stats strong{font-size:18px;display:block}
+.bar{padding:10px;margin-bottom:10px}#q{flex:1;min-width:180px}#stat{color:var(--mute);margin:0 4px 6px;font-size:12px}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px;margin-bottom:10px}
+.ext{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:11px;font-weight:800;direction:ltr;overflow:hidden;background:hsl(var(--h) 80% 50%/.14);color:hsl(var(--h) 70% 42%)}
+.name{direction:ltr;text-align:right;overflow-wrap:anywhere;font-weight:600;font-size:15px}
+.meta{grid-column:2/-1;grid-row:2;display:flex;gap:8px;flex-wrap:wrap}.meta b{display:block;order:-1}.meta span{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:4px 12px;min-width:110px;font-weight:600}
+.acts{grid-column:3;grid-row:1}.acts>*{min-height:34px;font-size:13px}
+progress{grid-column:2/-1;width:100%;height:8px;accent-color:var(--go)}
+.empty{text-align:center;color:var(--mute);padding:40px}.pager{justify-content:center;margin-top:18px}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;box-shadow:var(--sh);z-index:5}#msg:empty{display:none}
+@media(max-width:640px){.acts{grid-column:1/-1;grid-row:3}.acts>*{flex:1}.meta{grid-column:1/-1}.meta b{display:block;order:-1}.meta span{display:flex;flex-direction:column;flex:1;min-width:0;padding:4px 8px}.stats div{padding:8px 10px}.stats strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
-<header><h1>باربند</h1><button id="agent" class="go">کپی دستور برای ایجنت</button><button id="wipe" class="del">پاک‌سازی همه</button></header>
-<input type="file" id="file" multiple><label id="drop" for="file">فایل‌ها را اینجا رها کن یا کلیک کن<small>هر فایل حداکثر ۵۰ مگابایت. فایل‌ها عمومی هستند.</small></label>
-<details id="set"><summary>توکن گیت‌هاب</summary><div class="row"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"><button id="save" class="go">ذخیره توکن</button><button id="forget">پاک کردن</button></div></details>
-<div id="msg" role="status"></div><div id="queue"></div>
-<div class="bar"><input id="q" type="search" placeholder="جست‌وجوی نام فایل…" aria-label="جست‌وجو">
+<header><div class="logo" aria-hidden="true">⇪</div><div class="brand"><h1>باربند</h1><small>آپلود فایل و لینک مستقیم</small></div>
+<button id="agent" class="go">کپی دستور برای ایجنت</button>
+<details id="set"><summary>⚙ تنظیمات</summary><div class="field"><input id="tok" type="password" placeholder="توکن گیت‌هاب: github_pat_…" aria-label="توکن گیت‌هاب" autocomplete="off"><button id="save" class="go">ذخیره توکن</button><button id="forget">پاک کردن توکن</button></div><div class="danger"><button id="wipe" class="del">پاک‌سازی همه‌ی فایل‌ها</button></div></details></header>
+<input type="file" id="file" multiple><label id="drop" for="file"><i aria-hidden="true">↑</i>فایل‌ها را اینجا رها کنید یا کلیک کنید<small>هر فایل حداکثر ۵۰ مگابایت. فایل‌ها عمومی هستند.</small></label>
+<div class="stats"><div><span>تعداد فایل</span><strong id="sCount">—</strong></div><div><span>حجم کل</span><strong id="sSize">—</strong></div><div><span>آخرین آپلود</span><strong id="sLast">—</strong></div></div>
+<div id="queue"></div>
+<div class="bar card"><input id="q" type="search" placeholder="جست‌وجوی نام فایل…" aria-label="جست‌وجو">
 <select id="type" aria-label="نوع"><option value="">همه‌ی نوع‌ها</option></select>
 <select id="sort" aria-label="ترتیب"><option value="new">جدیدترین</option><option value="old">قدیمی‌ترین</option><option value="name">نام</option><option value="size">بزرگ‌ترین</option></select>
 <button id="reload">تازه‌سازی</button></div>
 <div id="stat"></div><div id="list"></div>
 <div class="pager"><button id="prev">قبلی</button><span id="page"></span><button id="next">بعدی</button></div>
-</main><script>
+<div id="msg" role="status"></div></main><script>
 const REPO='adam1442/upload-website',BR='files',API='https://api.github.com/repos/'+REPO,MAX=50*1024*1024,PER=40;
-const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+const $=id=>document.getElementById(id),say=t=>{clearTimeout(say.t);$('msg').textContent=t;say.t=setTimeout(()=>$('msg').textContent='',6000)};
 let all=[],page=0;
 const token=()=>{try{return localStorage.getItem('tok')||''}catch{return ''}};
 const head=()=>token()?{Authorization:'Bearer '+token()}:{};
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const link=p=>`https://raw.githubusercontent.com/${REPO}/${BR}/${enc(p)}`;
-const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+const num=(n,d=0)=>n.toLocaleString('fa-IR',{maximumFractionDigits:d});
+const size=n=>n<1024?num(n)+' بایت':n<1048576?num(n/1024,1)+' کیلوبایت':num(n/1048576,1)+' مگابایت';
+const day=t=>t?new Date(t).toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'}):'نامشخص';
+const clock=t=>t?new Date(t).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'نامشخص';
 function item(path,sha,bytes){const name=path.split('/').pop(),dot=name.lastIndexOf('.');
   return{path,sha,bytes,name,low:name.toLowerCase(),ext:dot>0?name.slice(dot+1).toLowerCase():'file',time:parseInt(path.split('/')[1])||0}}
 function el(tag,text,cls,parent){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent?.append(e);return e}
 async function copy(t,done='لینک کپی شد.'){try{await navigator.clipboard.writeText(t);say(done)}catch{prompt('کپی کن:',t)}}
 function row(f){
-  const r=el('div','','row');el('span',f.ext,'ext',r);
-  const info=el('div','','info',r);el('span',f.name,'name',info);
-  el('small',size(f.bytes)+'، '+new Date(f.time).toLocaleString('fa-IR'),'',info);
-  el('button','کپی لینک','go',r).onclick=()=>copy(link(f.path));
-  const a=el('a','دانلود','btn',r);a.href=link(f.path);a.target='_blank';
-  el('button','حذف','del',r).onclick=async()=>{
+  const r=el('div','','row'),ic=el('span',f.ext.slice(0,4),'ext',r);
+  ic.style.setProperty('--h',[...f.ext].reduce((h,c)=>h*31+c.charCodeAt(0),7)%360);
+  el('span',f.name,'name',r);
+  const meta=el('div','','meta',r);
+  for(const [k,v] of [['تاریخ',day(f.time)],['ساعت',clock(f.time)],['حجم',size(f.bytes)]])el('b',k,'',el('span',v,'',meta));
+  const acts=el('div','','acts',r);
+  el('button','کپی لینک','flat',acts).onclick=()=>copy(link(f.path));
+  const a=el('a','دانلود','btn',acts);a.href=link(f.path);a.target='_blank';
+  el('button','حذف','del',acts).onclick=async()=>{
     if(!token())return needToken();
     if(!confirm(`«${f.name}» حذف شود؟`))return;
     const res=await fetch(`${API}/contents/${enc(f.path)}`,{method:'DELETE',headers:head(),body:JSON.stringify({message:'delete',sha:f.sha,branch:BR})});
@@ -60,8 +81,11 @@ function render(){
   const found=all.filter(f=>(!t||f.ext===t)&&f.low.includes(q)).sort((a,b)=>s==='name'?a.low.localeCompare(b.low):s==='size'?b.bytes-a.bytes:s==='old'?a.time-b.time:b.time-a.time);
   const pages=Math.max(1,Math.ceil(found.length/PER));page=Math.min(page,pages-1);
   $('list').replaceChildren(...found.slice(page*PER,(page+1)*PER).map(row));
-  $('stat').textContent=`${found.length} از ${all.length} فایل، حجم کل ${size(all.reduce((n,f)=>n+f.bytes,0))}`;
-  $('page').textContent=`صفحه ${page+1} از ${pages}`;$('prev').disabled=!page;$('next').disabled=page>=pages-1}
+  $('stat').textContent=`نمایش ${num(found.length)} از ${num(all.length)} فایل`;
+  if(!found.length)el('div',all.length?'فایلی با این مشخصات پیدا نشد.':'هنوز فایلی آپلود نشده است.','empty card',$('list'));
+  $('sCount').textContent=num(all.length);$('sSize').textContent=size(all.reduce((n,f)=>n+f.bytes,0));
+  $('sLast').textContent=all.length?day(Math.max(...all.map(f=>f.time))):'—';
+  $('page').textContent=`صفحه ${num(page+1)} از ${num(pages)}`;$('prev').disabled=!page;$('next').disabled=page>=pages-1}
 function types(){const cur=$('type').value;$('type').length=1;
   [...new Set(all.map(f=>f.ext))].sort().forEach(x=>$('type').add(new Option(x,x)));$('type').value=cur}
 async function load(){
