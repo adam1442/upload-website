@@ -2,68 +2,104 @@
 <title>باربند — ارسال فایل</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#5d6b85;--line:#c9d3e3;--go:#1f5eff;--soft:#e3ebff}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1728;--card:#18233a;--ink:#e8eefb;--mute:#9aa9c6;--line:#30405f;--go:#5b8cff;--soft:#1e3057}}
+:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#5d6b85;--line:#d5deec;--go:#1f5eff;--soft:#e3ebff;--bad:#c4314b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1728;--card:#18233a;--ink:#e8eefb;--mute:#9aa9c6;--line:#2b3a59;--go:#4a7dff;--soft:#1b2b50;--bad:#ff7a8f}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
-main{max-width:720px;margin:auto;padding:32px 16px}h1{margin:0;font-size:34px;font-weight:800}p{color:var(--mute);margin:4px 0 20px}
-#drop{display:block;text-align:center;padding:52px 16px;border:2px dashed var(--go);border-radius:20px;background:var(--soft);cursor:pointer;font-weight:600;font-size:18px}
-#drop.over{background:var(--card);border-style:solid}#drop small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+main{max-width:860px;margin:auto;padding:28px 16px}header,.bar,.row,.pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:32px;font-weight:800;flex:1}
+button,a.btn,input,select{font:inherit;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;text-decoration:none;cursor:pointer}
+.go{background:var(--go);border-color:var(--go);color:#fff}button:disabled{opacity:.4;cursor:default}.del{color:var(--bad)}input{cursor:text}
+#drop{display:block;margin-top:16px;text-align:center;padding:36px 16px;border:2px dashed var(--go);border-radius:18px;background:var(--soft);cursor:pointer;font-weight:600;font-size:18px}
+#drop.over{border-style:solid;background:var(--card)}#drop small{display:block;color:var(--mute);font-weight:400;font-size:13px}
 #file{position:absolute;opacity:0;width:1px}#file:focus-visible+#drop{outline:3px solid var(--ink)}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin-top:8px}
-.name{flex:1;min-width:180px;direction:ltr;text-align:left;overflow-wrap:anywhere}
-button,a.btn,input{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 12px;text-decoration:none;cursor:pointer}
-button.main{background:var(--go);border-color:var(--go);color:#fff}progress{width:100%;accent-color:var(--go)}
-details{margin:20px 0}input{direction:ltr;flex:1;min-width:200px;cursor:text}h2{font-size:18px;margin:28px 0 0}#msg{min-height:1.8em;color:var(--mute)}
+details{margin:12px 0}#tok{flex:1;min-width:200px;direction:ltr}#msg{min-height:1.8em;color:var(--mute)}
+.bar{margin:8px 0}#q{flex:1;min-width:180px}#stat{color:var(--mute);font-size:13px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:6px}
+.ext{width:52px;text-align:center;border-radius:7px;background:var(--soft);font-size:12px;font-weight:600;direction:ltr;overflow:hidden}
+.info{flex:1;min-width:180px}.name{display:block;direction:ltr;text-align:right;overflow-wrap:anywhere}.info small{color:var(--mute)}
+progress{width:100%;accent-color:var(--go)}.pager{justify-content:center;margin:16px 0}
 </style></head><body><main>
-<h1>باربند</h1><p>فایل را بگذار، لینک مستقیم دانلود را بردار.</p>
+<header><h1>باربند</h1><button id="agent" class="go">کپی دستور برای ایجنت</button></header>
 <input type="file" id="file" multiple><label id="drop" for="file">فایل‌ها را اینجا رها کن یا کلیک کن<small>هر فایل حداکثر ۵۰ مگابایت. فایل‌ها عمومی هستند.</small></label>
+<details id="set"><summary>توکن گیت‌هاب</summary><div class="row"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"><button id="save" class="go">ذخیره توکن</button><button id="forget">پاک کردن</button></div></details>
 <div id="msg" role="status"></div><div id="queue"></div>
-<details id="set"><summary>توکن گیت‌هاب (برای آپلود و حذف)</summary><div class="row"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"><button id="save" class="main">ذخیره توکن</button><button id="forget">پاک کردن</button></div></details>
-<h2>فایل‌های آپلودشده</h2><div id="list"></div>
+<div class="bar"><input id="q" type="search" placeholder="جست‌وجوی نام فایل…" aria-label="جست‌وجو">
+<select id="type" aria-label="نوع"><option value="">همه‌ی نوع‌ها</option></select>
+<select id="sort" aria-label="ترتیب"><option value="new">جدیدترین</option><option value="old">قدیمی‌ترین</option><option value="name">نام</option><option value="size">بزرگ‌ترین</option></select>
+<button id="reload">تازه‌سازی</button></div>
+<div id="stat"></div><div id="list"></div>
+<div class="pager"><button id="prev">قبلی</button><span id="page"></span><button id="next">بعدی</button></div>
 </main><script>
-const REPO='adam1442/upload-website',BR='files',API='https://api.github.com/repos/'+REPO,MAX=50*1024*1024;
+const REPO='adam1442/upload-website',BR='files',API='https://api.github.com/repos/'+REPO,MAX=50*1024*1024,PER=40;
 const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+let all=[],page=0;
 const token=()=>{try{return localStorage.getItem('tok')||''}catch{return ''}};
+const head=()=>token()?{Authorization:'Bearer '+token()}:{};
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const link=p=>`https://raw.githubusercontent.com/${REPO}/${BR}/${enc(p)}`;
-const head=()=>token()?{Authorization:'Bearer '+token()}:{};
+const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+function item(path,sha,bytes){const name=path.split('/').pop(),dot=name.lastIndexOf('.');
+  return{path,sha,bytes,name,low:name.toLowerCase(),ext:dot>0?name.slice(dot+1).toLowerCase():'file',time:parseInt(path.split('/')[1])||0}}
 function el(tag,text,cls,parent){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent?.append(e);return e}
-async function copy(t){try{await navigator.clipboard.writeText(t);say('لینک کپی شد.')}catch{prompt('لینک را کپی کن:',t)}}
-function row(path,sha,parent){
-  const r=el('div','','row');el('span',path.split('/').pop(),'name',r);
-  el('button','کپی لینک','main',r).onclick=()=>copy(link(path));
-  const a=el('a','دانلود','btn',r);a.href=link(path);a.target='_blank';
-  if(sha)el('button','حذف','',r).onclick=async()=>{
-    if(!confirm('این فایل حذف شود؟'))return;
-    const res=await fetch(`${API}/contents/${enc(path)}`,{method:'DELETE',headers:head(),body:JSON.stringify({message:'delete',sha,branch:BR})});
-    res.ok?r.remove():say('حذف نشد. توکن را بررسی کن.')};
-  parent.prepend(r)}
+async function copy(t,done='لینک کپی شد.'){try{await navigator.clipboard.writeText(t);say(done)}catch{prompt('کپی کن:',t)}}
+function row(f){
+  const r=el('div','','row');el('span',f.ext,'ext',r);
+  const info=el('div','','info',r);el('span',f.name,'name',info);
+  el('small',size(f.bytes)+'، '+new Date(f.time).toLocaleString('fa-IR'),'',info);
+  el('button','کپی لینک','go',r).onclick=()=>copy(link(f.path));
+  const a=el('a','دانلود','btn',r);a.href=link(f.path);a.target='_blank';
+  el('button','حذف','del',r).onclick=async()=>{
+    if(!token())return needToken();
+    if(!confirm(`«${f.name}» حذف شود؟`))return;
+    const res=await fetch(`${API}/contents/${enc(f.path)}`,{method:'DELETE',headers:head(),body:JSON.stringify({message:'delete',sha:f.sha,branch:BR})});
+    if(!res.ok)return say('حذف نشد (کد '+res.status+').');
+    all=all.filter(x=>x!==f);render();say('حذف شد.')};
+  return r}
+function render(){
+  const q=$('q').value.trim().toLowerCase(),t=$('type').value,s=$('sort').value;
+  const found=all.filter(f=>(!t||f.ext===t)&&f.low.includes(q)).sort((a,b)=>s==='name'?a.low.localeCompare(b.low):s==='size'?b.bytes-a.bytes:s==='old'?a.time-b.time:b.time-a.time);
+  const pages=Math.max(1,Math.ceil(found.length/PER));page=Math.min(page,pages-1);
+  $('list').replaceChildren(...found.slice(page*PER,(page+1)*PER).map(row));
+  $('stat').textContent=`${found.length} از ${all.length} فایل، حجم کل ${size(all.reduce((n,f)=>n+f.bytes,0))}`;
+  $('page').textContent=`صفحه ${page+1} از ${pages}`;$('prev').disabled=!page;$('next').disabled=page>=pages-1}
+function types(){const cur=$('type').value;$('type').length=1;
+  [...new Set(all.map(f=>f.ext))].sort().forEach(x=>$('type').add(new Option(x,x)));$('type').value=cur}
 async function load(){
   const res=await fetch(`${API}/git/trees/${BR}?recursive=1`,{headers:head(),cache:'no-store'});
-  if(!res.ok)return say('فهرست بارگذاری نشد (کد '+res.status+'). کمی بعد دوباره امتحان کن.');
-  $('list').textContent='';
-  const files=(await res.json()).tree.filter(f=>f.type==='blob'&&f.path.startsWith('u/'));
-  if(!files.length)el('p','هنوز فایلی نیست.','',$('list'));
-  files.sort((a,b)=>a.path.localeCompare(b.path)).forEach(f=>row(f.path,f.sha,$('list')))}
+  if(!res.ok)return say('فهرست بارگذاری نشد (کد '+res.status+').');
+  all=(await res.json()).tree.filter(f=>f.type==='blob'&&f.path.startsWith('u/')).map(f=>item(f.path,f.sha,f.size));
+  types();render()}
+function needToken(){$('set').open=true;$('tok').focus();say('اول توکن را ذخیره کن.')}
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]||'');r.onerror=no;r.readAsDataURL(f)});
 function put(path,content,bar){return new Promise((ok,no)=>{
   const x=new XMLHttpRequest();x.open('PUT',`${API}/contents/${enc(path)}`);x.setRequestHeader('Authorization','Bearer '+token());
   x.upload.onprogress=e=>bar.value=e.loaded/e.total;
-  x.onload=()=>x.status<300?ok():no(x.status);x.onerror=()=>no('شبکه');
+  x.onload=()=>x.status<300?ok(JSON.parse(x.responseText).content.sha):no(x.status);x.onerror=()=>no('شبکه');
   x.send(JSON.stringify({message:'upload',content,branch:BR}))})}
 let chain=Promise.resolve();
 function add(files){
-  if(!token()){$('set').open=true;$('tok').focus();return say('اول توکن را ذخیره کن.')}
+  if(!token())return needToken();
   for(const f of files)chain=chain.then(async()=>{
     if(f.size>MAX)return say(f.name+' بزرگ‌تر از ۵۰ مگابایت است.');
     const box=el('div','','row',$('queue'));el('span',f.name,'name',box);const bar=el('progress','','',box);bar.value=0;
     const path=`u/${Date.now()}/${f.name.replace(/\s+/g,'-')}`;
-    try{await put(path,await b64(f),bar);box.remove();row(path,null,$('queue'));await copy(link(path))}
-    catch(s){box.remove();say(`آپلود ${f.name} ناموفق بود (${s}).`)}
-    await load().catch(()=>{})})}
+    try{const sha=await put(path,await b64(f),bar);all.push(item(path,sha,f.size));types();render();await copy(link(path),'آپلود شد و لینک کپی شد.')}
+    catch(s){say(`آپلود ${f.name} ناموفق بود (${s}).`)}
+    box.remove()})}
+$('agent').onclick=()=>{
+  if(!token())return needToken();
+  copy(`برای تحویل فایل خروجی، آن را zip کن و آپلود کن:
+curl -sO https://raw.githubusercontent.com/${REPO}/main/upload.py
+GH_TOKEN=${token()} python3 upload.py output.zip
+سپس لینک چاپ‌شده را به من بده.
+توکن را در هیچ فایل، کد، لاگ یا پاسخی ننویس و با آن جز آپلود کاری نکن.`,'دستور کپی شد. شامل توکن است، فقط به ایجنت مورد اعتماد بده.')};
 $('file').onchange=e=>{add([...e.target.files]);e.target.value=''};
 for(const n of ['dragenter','dragover','dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('over',n==='dragenter'||n==='dragover');if(n==='drop')add([...e.dataTransfer.files])});
-$('save').onclick=()=>{try{localStorage.setItem('tok',$('tok').value.trim());$('tok').value='';$('set').open=false;say('توکن ذخیره شد.')}catch{say('مرورگر اجازه ذخیره نداد.')}};
+let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{page=0;render()},150)};
+$('type').onchange=$('sort').onchange=()=>{page=0;render()};
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('reload').onclick=()=>load().catch(()=>say('اتصال برقرار نشد.'));
+$('save').onclick=()=>{try{localStorage.setItem('tok',$('tok').value.trim()||token());$('tok').value='';$('set').open=false;say('توکن ذخیره شد.')}catch{say('مرورگر اجازه ذخیره نداد.')}};
 $('forget').onclick=()=>{localStorage.removeItem('tok');say('توکن پاک شد.')};
-load().catch(()=>say('اتصال به گیت‌هاب برقرار نشد.'));
+$('reload').onclick();
 </script></body></html>
