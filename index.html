@@ -2,44 +2,50 @@
 <title>باربند — ارسال فایل</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f4f5;--card:#fff;--ink:#11181c;--mute:#71717a;--line:#e4e4e7;--soft:#f4f4f5;--go:#006fee;--gosoft:#e6f1fe;--bad:#f31260;--badsoft:#fee7ef;--sh:0 1px 2px #0000000a,0 8px 28px #0000000d}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--card:#18181b;--ink:#ecedee;--mute:#a1a1aa;--line:#2e2e33;--soft:#27272a;--go:#338ef7;--gosoft:#0a2547;--badsoft:#3b0a1c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 Vazirmatn,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:980px;margin:auto;padding:20px 16px 60px}
-header,.bar,.pager,.acts,.field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-header{margin-bottom:20px}.logo{width:42px;height:42px;border-radius:14px;background:var(--go);color:#fff;display:grid;place-items:center;font-size:22px}
-.brand{flex:1}h1{margin:0;font-size:22px;font-weight:800;line-height:1.3}.brand small,#drop small,.stats span,.meta b{color:var(--mute);font-weight:400;font-size:12px;display:block}
-button,a.btn,input,select,summary{font:inherit;font-weight:500;border:0;border-radius:12px;min-height:38px;padding:6px 14px;background:var(--soft);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:filter .15s,transform .1s}
-button:hover,a.btn:hover,summary:hover{filter:brightness(.95)}button:active,a.btn:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:default}
+:root{color-scheme:light;--bg:#f7f8fb;--card:#fff;--ink:#18181b;--mute:#7c7c87;--line:#e9e9ef;--soft:#f1f2f6;--go:#006fee;--go2:#7828c8;--gosoft:#e8f1fe;--bad:#e5105a;--badsoft:#fee7ef}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#09090b;--card:#131316;--ink:#ededf0;--mute:#96969f;--line:#25252b;--soft:#1d1d22;--go:#3b94ff;--go2:#9353d3;--gosoft:#0d223f;--bad:#ff5c93;--badsoft:#35101f}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(600px 300px at 85% -60px,#006fee26,transparent),radial-gradient(600px 300px at 15% -60px,#7828c824,transparent),var(--bg);color:var(--ink);font:13px/1.7 Vazirmatn,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:880px;margin:auto;padding:14px 14px 70px}
+header,.bar,.pager,.acts,.field,#type{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--go),var(--go2));color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 16px #006fee40}
+.brand{flex:1}h1{margin:0;font-size:17px;font-weight:800;line-height:1.4}.brand small{display:block;color:var(--mute);font-size:11px}
+button,a.btn,input,select,summary{font:inherit;border:1px solid transparent;border-radius:10px;height:32px;padding:0 12px;background:var(--soft);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
+button:hover,a.btn:hover,summary:hover{border-color:var(--go)}button:active{transform:scale(.96)}button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:2px solid var(--go);outline-offset:2px}input{cursor:text;justify-content:start}
-.go{background:var(--go);color:#fff}.flat{background:var(--gosoft);color:var(--go)}.del{background:var(--badsoft);color:var(--bad)}
-.card,.stats div,#set,.row{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
-#set{position:relative;border-radius:12px;box-shadow:none}#set[open]{flex-basis:100%;order:9;padding:12px;border-radius:18px}#set[open] summary{margin-bottom:8px}summary{background:none;list-style:none}
-.field input{flex:1;min-width:200px;direction:ltr}.danger{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-#drop{display:block;text-align:center;padding:32px 16px;border:2px dashed var(--line);border-radius:22px;background:var(--card);cursor:pointer;font-weight:800;font-size:18px}
-#drop:hover,#drop.over{border-color:var(--go);background:var(--gosoft)}#drop i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:var(--gosoft);color:var(--go);font:normal 26px sans-serif}
+.go{background:linear-gradient(135deg,var(--go),var(--go2));color:#fff}.del{color:var(--bad)}
+#set summary{list-style:none}#set[open]{flex-basis:100%;order:9;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.field{margin-top:8px}.field input{flex:1;min-width:200px;direction:ltr}.danger{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#drop{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border:1.5px dashed #006fee66;border-radius:16px;background:var(--card);cursor:pointer;font-weight:600;font-size:14px}
+#drop:hover,#drop.over{border-color:var(--go);background:var(--gosoft)}#drop i{width:38px;height:38px;flex:none;border-radius:12px;background:var(--gosoft);color:var(--go);display:grid;place-items:center;font:normal 20px sans-serif}
+#drop small{display:block;color:var(--mute);font-weight:400;font-size:11px}
 #file{position:absolute;opacity:0;width:1px}#file:focus-visible+#drop{outline:2px solid var(--go)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stats div{padding:12px 16px}.stats strong{font-size:18px;display:block}
-.bar{padding:10px;margin-bottom:10px}#q{flex:1;min-width:180px}#stat{color:var(--mute);margin:0 4px 6px;font-size:12px}
-.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px;margin-bottom:10px}
-.ext{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:11px;font-weight:800;direction:ltr;overflow:hidden;background:hsl(var(--h) 80% 50%/.14);color:hsl(var(--h) 70% 42%)}
-.name{direction:ltr;text-align:right;overflow-wrap:anywhere;font-weight:600;font-size:15px}
-.meta{grid-column:2/-1;grid-row:2;display:flex;gap:8px;flex-wrap:wrap}.meta b{display:block;order:-1}.meta span{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:4px 12px;min-width:110px;font-weight:600}
-.acts{grid-column:3;grid-row:1}.acts>*{min-height:34px;font-size:13px}
-progress{grid-column:2/-1;width:100%;height:8px;accent-color:var(--go)}
-.empty{text-align:center;color:var(--mute);padding:40px}.pager{justify-content:center;margin-top:18px}
-#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;box-shadow:var(--sh);z-index:5}#msg:empty{display:none}
-@media(max-width:640px){.acts{grid-column:1/-1;grid-row:3}.acts>*{flex:1}.meta{grid-column:1/-1}.meta b{display:block;order:-1}.meta span{display:flex;flex-direction:column;flex:1;min-width:0;padding:4px 8px}.stats div{padding:8px 10px}.stats strong{font-size:14px}}
+.stats{margin:10px 4px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap;font-size:12px}.stats strong{color:var(--ink);margin-inline-start:4px}
+.bar{margin-bottom:8px}#q{flex:1;min-width:160px;background:var(--card);border-color:var(--line)}
+#type{flex-basis:100%;order:5}#type button{height:28px;border-radius:20px;background:none;color:var(--mute)}#type button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#stat{color:var(--mute);font-size:11px;margin:0 4px}
+#list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0000000a;margin-top:4px}
+.row,.head{display:grid;grid-template-columns:34px minmax(0,1fr) 100px 52px 92px 118px;gap:10px;align-items:center;padding:8px 12px}
+.head{color:var(--mute);font-size:11px;border-bottom:1px solid var(--line)}.head span:first-child{grid-column:span 2}
+.day{padding:4px 14px;background:var(--soft);font-weight:800;font-size:11px}
+#list .row+.row{border-top:1px solid var(--line)}#list .row:hover{background:var(--gosoft)}
+.ext{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:9px;font-weight:800;direction:ltr;overflow:hidden;background:hsl(var(--h) 80% 50%/.14);color:hsl(var(--h) 70% 45%)}.ext img{width:100%;height:100%;object-fit:cover}
+.name{direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.meta{display:contents}.meta span{color:var(--mute);white-space:nowrap}.meta span:last-child{color:var(--ink);font-weight:600}
+.acts{flex-wrap:nowrap;justify-content:end}.acts>*{width:32px;padding:0;font:16px sans-serif}.acts .copy{width:42px;background:var(--gosoft);color:var(--go);font:600 11px Vazirmatn,sans-serif}
+#queue .row{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}progress{width:100%;height:5px;accent-color:var(--go)}
+.empty{text-align:center;color:var(--mute);padding:36px}.pager{justify-content:center;margin-top:12px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;z-index:5}#msg:empty{display:none}
+@media(max-width:640px){.head{display:none}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px}.ext{grid-row:span 2}.name{grid-column:2/-1}.meta{display:flex;gap:6px;grid-column:2;grid-row:2;font-size:11px}.meta span{background:var(--soft);border-radius:6px;padding:0 6px}.acts{grid-column:2/-1;grid-row:3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
 <header><div class="logo" aria-hidden="true">⇪</div><div class="brand"><h1>باربند</h1><small>آپلود فایل و لینک مستقیم</small></div>
 <button id="agent" class="go">کپی دستور برای ایجنت</button>
 <details id="set"><summary>⚙ تنظیمات</summary><div class="field"><input id="tok" type="password" placeholder="توکن گیت‌هاب: github_pat_…" aria-label="توکن گیت‌هاب" autocomplete="off"><button id="save" class="go">ذخیره توکن</button><button id="forget">پاک کردن توکن</button></div><div class="danger"><button id="wipe" class="del">پاک‌سازی همه‌ی فایل‌ها</button></div></details></header>
 <input type="file" id="file" multiple><label id="drop" for="file"><i aria-hidden="true">↑</i>فایل‌ها را اینجا رها کنید یا کلیک کنید<small>هر فایل حداکثر ۵۰ مگابایت. فایل‌ها عمومی هستند.</small></label>
-<div class="stats"><div><span>تعداد فایل</span><strong id="sCount">—</strong></div><div><span>حجم کل</span><strong id="sSize">—</strong></div><div><span>آخرین آپلود</span><strong id="sLast">—</strong></div></div>
+<div class="stats"><span>فایل‌ها<strong id="sCount">—</strong></span><span>حجم کل<strong id="sSize">—</strong></span><span>آخرین آپلود<strong id="sLast">—</strong></span></div>
 <div id="queue"></div>
-<div class="bar card"><input id="q" type="search" placeholder="جست‌وجوی نام فایل…" aria-label="جست‌وجو">
-<select id="type" aria-label="نوع"><option value="">همه‌ی نوع‌ها</option></select>
+<div class="bar card"><input id="q" type="search" placeholder="جست‌وجوی نام فایل…  ( / )" aria-label="جست‌وجو">
+<div id="type" role="group" aria-label="دسته"></div>
 <select id="sort" aria-label="ترتیب"><option value="new">جدیدترین</option><option value="old">قدیمی‌ترین</option><option value="name">نام</option><option value="size">بزرگ‌ترین</option></select>
 <button id="reload">تازه‌سازی</button></div>
 <div id="stat"></div><div id="list"></div>
@@ -60,16 +66,22 @@ function item(path,sha,bytes){const name=path.split('/').pop(),dot=name.lastInde
   return{path,sha,bytes,name,low:name.toLowerCase(),ext:dot>0?name.slice(dot+1).toLowerCase():'file',time:parseInt(path.split('/')[1])||0}}
 function el(tag,text,cls,parent){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent?.append(e);return e}
 async function copy(t,done='لینک کپی شد.'){try{await navigator.clipboard.writeText(t);say(done)}catch{prompt('کپی کن:',t)}}
+const CATS={'':'همه',img:'تصاویر',zip:'فشرده',doc:'اسناد',media:'صدا و ویدیو',other:'سایر'};
+const cat=x=>/^(png|jpe?g|gif|webp|svg)$/.test(x)?'img':/^(zip|rar|7z|gz|tar)$/.test(x)?'zip':/^(pdf|docx?|xlsx?|pptx?|txt|md|csv|json)$/.test(x)?'doc':/^(mp4|webm|mov|mkv|mp3|wav|ogg)$/.test(x)?'media':'other';
+let pick='';
+const dayName=t=>{const d=new Date(t).toDateString();return d===new Date().toDateString()?'امروز':d===new Date(Date.now()-864e5).toDateString()?'دیروز':day(t)};
 function row(f){
   const r=el('div','','row'),ic=el('span',f.ext.slice(0,4),'ext',r);
   ic.style.setProperty('--h',[...f.ext].reduce((h,c)=>h*31+c.charCodeAt(0),7)%360);
-  el('span',f.name,'name',r);
+  if(cat(f.ext)==='img'){const im=new Image();im.alt='';im.loading='lazy';im.onerror=()=>ic.textContent=f.ext;im.src=link(f.path);ic.replaceChildren(im)}
+  el('span',f.name,'name',r).title=f.name;
   const meta=el('div','','meta',r);
-  for(const [k,v] of [['تاریخ',day(f.time)],['ساعت',clock(f.time)],['حجم',size(f.bytes)]])el('b',k,'',el('span',v,'',meta));
+  for(const v of [day(f.time),clock(f.time),size(f.bytes)])el('span',v,'',meta);
   const acts=el('div','','acts',r);
-  el('button','کپی لینک','flat',acts).onclick=()=>copy(link(f.path));
-  const a=el('a','دانلود','btn',acts);a.href=link(f.path);a.target='_blank';
-  el('button','حذف','del',acts).onclick=async()=>{
+  const c=el('button','کپی','copy',acts);c.title='کپی لینک';c.onclick=async()=>{await copy(link(f.path));c.textContent='✓';setTimeout(()=>c.textContent='کپی',1500)};
+  const a=el('a','↓','btn',acts);a.href=link(f.path);a.target='_blank';a.rel='noopener';a.title='دانلود';a.ariaLabel='دانلود';
+  const x=el('button','✕','del',acts);x.title=x.ariaLabel='حذف';
+  x.onclick=async()=>{
     if(!token())return needToken();
     if(!confirm(`«${f.name}» حذف شود؟`))return;
     const res=await fetch(`${API}/contents/${enc(f.path)}`,{method:'DELETE',headers:head(),body:JSON.stringify({message:'delete',sha:f.sha,branch:BR})});
@@ -77,17 +89,22 @@ function row(f){
     all=all.filter(x=>x!==f);render();say('حذف شد.')};
   return r}
 function render(){
-  const q=$('q').value.trim().toLowerCase(),t=$('type').value,s=$('sort').value;
-  const found=all.filter(f=>(!t||f.ext===t)&&f.low.includes(q)).sort((a,b)=>s==='name'?a.low.localeCompare(b.low):s==='size'?b.bytes-a.bytes:s==='old'?a.time-b.time:b.time-a.time);
+  const q=$('q').value.trim().toLowerCase(),t=pick,s=$('sort').value;
+  const found=all.filter(f=>(!t||cat(f.ext)===t)&&f.low.includes(q)).sort((a,b)=>s==='name'?a.low.localeCompare(b.low):s==='size'?b.bytes-a.bytes:s==='old'?a.time-b.time:b.time-a.time);
   const pages=Math.max(1,Math.ceil(found.length/PER));page=Math.min(page,pages-1);
-  $('list').replaceChildren(...found.slice(page*PER,(page+1)*PER).map(row));
+  const list=$('list');list.replaceChildren();
+  if(found.length){const h=el('div','','head',list);for(const k of ['نام فایل','تاریخ','ساعت','حجم',''])el('span',k,'',h)}
+  let last='';for(const f of found.slice(page*PER,(page+1)*PER)){
+    if(s==='new'||s==='old'){const d=dayName(f.time);if(d!==last)el('div',last=d,'day',list)}
+    list.append(row(f))}
   $('stat').textContent=`نمایش ${num(found.length)} از ${num(all.length)} فایل`;
-  if(!found.length)el('div',all.length?'فایلی با این مشخصات پیدا نشد.':'هنوز فایلی آپلود نشده است.','empty card',$('list'));
+  if(!found.length)el('div',all.length?'فایلی با این مشخصات پیدا نشد.':'هنوز فایلی آپلود نشده است.','empty',$('list'));
   $('sCount').textContent=num(all.length);$('sSize').textContent=size(all.reduce((n,f)=>n+f.bytes,0));
   $('sLast').textContent=all.length?day(Math.max(...all.map(f=>f.time))):'—';
   $('page').textContent=`صفحه ${num(page+1)} از ${num(pages)}`;$('prev').disabled=!page;$('next').disabled=page>=pages-1}
-function types(){const cur=$('type').value;$('type').length=1;
-  [...new Set(all.map(f=>f.ext))].sort().forEach(x=>$('type').add(new Option(x,x)));$('type').value=cur}
+function types(){$('type').replaceChildren();
+  for(const [k,v] of Object.entries(CATS)){const n=all.filter(f=>!k||cat(f.ext)===k).length;if(k&&!n&&k!==pick)continue;
+    const b=el('button',`${v} ${num(n)}`,'',$('type'));b.ariaPressed=k===pick;b.onclick=()=>{pick=k;page=0;types();render()}}}
 async function load(){
   const res=await fetch(`${API}/git/trees/${BR}?recursive=1`,{headers:head(),cache:'no-store'});
   if(!res.ok)return say('فهرست بارگذاری نشد (کد '+res.status+').');
@@ -135,10 +152,12 @@ $('wipe').onclick=()=>{
 $('file').onchange=e=>{add([...e.target.files]);e.target.value=''};
 for(const n of ['dragenter','dragover','dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('over',n==='dragenter'||n==='dragover');if(n==='drop')add([...e.dataTransfer.files])});
 let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{page=0;render()},150)};
-$('type').onchange=$('sort').onchange=()=>{page=0;render()};
+$('sort').onchange=()=>{page=0;render()};
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
 $('reload').onclick=()=>load().catch(()=>say('اتصال برقرار نشد.'));
 $('save').onclick=()=>{try{localStorage.setItem('tok',$('tok').value.trim()||token());$('tok').value='';$('set').open=false;say('توکن ذخیره شد.')}catch{say('مرورگر اجازه ذخیره نداد.')}};
 $('forget').onclick=()=>{localStorage.removeItem('tok');say('توکن پاک شد.')};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
+for(const n of ['dragover','drop'])addEventListener(n,e=>{e.preventDefault();if(n==='drop'&&!$('drop').contains(e.target))add([...e.dataTransfer.files])});
 $('reload').onclick();
 </script></body></html>
